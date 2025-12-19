@@ -1,0 +1,55 @@
+<script>
+let pembeli = parseInt(prompt("total pembeli:")); 
+let harga = 5000;
+let pendapatan = 0; 
+let tabel = [];
+let diskonkecil = 0;
+let diskonbesar = 0;
+
+	for(let a = 1; a <= pembeli; a++) {
+		console.log(`\n=== PEMBELI KE-${a} ===`);
+
+		let Barang = parseInt(prompt(`Pembeli ${a} membeli sebanyak:`));
+		let diskon = 0;
+		let totalHarga = Barang * harga;
+		let jendis = "tidak ada diskon"
+
+			if (Barang > 100 && Barang <= 200) {
+				let buku1 = 100 * harga * 0.05;
+				let buku2 = (Barang - 100) * harga * 0.15;
+				diskon = buku1 + buku2;
+				
+				diskonkecil++
+				jendis = "diskon terkecil"
+				
+			} else if (Barang > 200) {
+				let buku1 = 100 * harga * 0.07;
+				let buku2 = 100 * harga * 0.17;
+				let buku3 = (Barang - 200) * harga * 0.27;
+				diskon = buku1 + buku2 + buku3;
+				
+				diskonbesar++
+				jendis = "diskon terbesar"
+				
+			} else {
+				diskon = 0;
+			}
+
+		let bayar = totalHarga - diskon;
+		pendapatan += bayar;
+
+		console.log(`Harga: ${totalHarga}`);
+		console.log(`Diskon: ${diskon}`);
+		console.log(`Total bayar: ${bayar}`);
+
+		tabel.push({pembeli: a,barang: Barang,diskon: jendis,bayar: bayar});
+	}
+
+		let ratarata = pendapatan / pembeli;
+ 
+		console.table(tabel);
+		console.log(`Total Pendapatan: ${pendapatan}`);
+		console.log(`Rata-rata Per Pembeli : ${ratarata}`);
+		console.log(`Diskon Terbesar: ${diskonbesar}`);
+		console.log(`Diskon Terkecil: ${diskonkecil}`);
+</script>
